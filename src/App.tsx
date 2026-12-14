@@ -1,24 +1,14 @@
-import { Button } from "./exercices/A3";
+import { CharCount } from "./exercices/A4";
 
 function App() {
   return (
-    
     <main>
       <h1>Chirpy</h1>
 
-      <Button
-        label="Valider"
-        variant="primary"
-        onClick={() => alert("Validation réussie")}
-      />
-
-      <Button
-        label="Supprimer"
-        variant="danger"
-        onClick={() => alert("Suppression")}
-      />
-
-      <Button label="Annuler" variant="primary" />
+      <p><CharCount text="" /></p>
+      <p><CharCount text="A" /></p>
+      <p><CharCount text="Adam" /></p>
+      <p><CharCount text="Bonjour Adam" /></p>
     </main>
   );
 }
