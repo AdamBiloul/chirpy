@@ -6,6 +6,15 @@ interface FeedProps {
 }
 
 export function Feed({ posts }: FeedProps) {
+  if (posts.length === 0) {
+    return (
+      <div className="empty-feed">
+        <h2>Aucun post pour l'instant</h2>
+        <p>Les prochaines publications apparaîtront ici.</p>
+      </div>
+    );
+  }
+
   return (
     <section className="feed">
       {posts.map((post) => (
