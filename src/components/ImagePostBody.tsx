@@ -1,3 +1,4 @@
+import "./ImagePostBody.css";
 import { PostBody } from "./PostBody";
 
 interface ImagePostBodyProps {

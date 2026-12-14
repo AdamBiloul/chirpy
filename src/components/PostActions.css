@@ -1,0 +1,26 @@
+.post-actions {
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid #edf0f5;
+  padding-top: 14px;
+}
+
+.post-actions button {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #475569;
+}
+.post-actions button {
+  transition: background 0.2s ease;
+}
+
+.post-actions button:first-child:hover {
+  background: #ffe4e6;
+}
+
+.post-actions button:last-child:hover {
+  background: #dbeafe;
+}

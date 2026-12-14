@@ -1,3 +1,4 @@
+import "./PostHeader.css";
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
 import { formatRelativeTime } from "../utils/date";

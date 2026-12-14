@@ -1,3 +1,4 @@
+import "./PostActions.css";
 interface PostActionsProps {
   likes: number;
   comments: number;

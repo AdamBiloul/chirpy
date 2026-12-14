@@ -1,0 +1,26 @@
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-header strong {
+  font-size: 16px;
+}
+
+.post-header span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.post-header time {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.post-header .avatar--initials {
+  color: #2563eb;
+}
+

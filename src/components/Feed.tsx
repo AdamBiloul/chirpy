@@ -1,3 +1,4 @@
+import "./Feed.css";
 import type { Post } from "../types";
 import { PostCard } from "./PostCard";
 

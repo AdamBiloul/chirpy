@@ -1,0 +1,24 @@
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.empty-feed {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.empty-feed h2 {
+  color: #172033;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.empty-feed p {
+  color: #64748b;
+  font-size: 14px;
+}

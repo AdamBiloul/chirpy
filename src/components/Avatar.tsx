@@ -1,3 +1,4 @@
+import "./Avatar.css";
 import type { User } from "../types";
 
 interface AvatarProps {

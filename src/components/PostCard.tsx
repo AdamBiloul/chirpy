@@ -1,3 +1,4 @@
+import "./PostCard.css";
 import type { Post } from "../types";
 import { PostHeader } from "./PostHeader";
 import { PostBody } from "./PostBody";

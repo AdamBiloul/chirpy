@@ -1,3 +1,4 @@
+import "./SuggestionItem.css";
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
 
