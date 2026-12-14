@@ -2,6 +2,7 @@ import type { Post } from "../types";
 import { PostHeader } from "./PostHeader";
 import { PostBody } from "./PostBody";
 import { PostActions } from "./PostActions";
+import { ImagePostBody } from "./ImagePostBody";
 
 interface PostCardProps {
   post: Post;
@@ -15,7 +16,14 @@ export function PostCard({ post }: PostCardProps) {
         createdAt={post.createdAt}
       />
 
-      <PostBody content={post.content} />
+      {post.kind === "image" ? (
+        <ImagePostBody
+          content={post.content}
+          imageUrl={post.imageUrl}
+        />
+      ) : (
+        <PostBody content={post.content} />
+      )}
 
       <PostActions
         likes={post.likes}

@@ -25,10 +25,10 @@ const adam: User = {
 };
 
 export const users: User[] = [alice, bob, adam];
-
 export const posts: Post[] = [
   {
     id: "p-1",
+    kind: "text",
     author: alice,
     content: "Premier post sur Chirpy !",
     createdAt: "2026-12-14T08:30:00Z",
@@ -37,6 +37,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-2",
+    kind: "text",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
@@ -45,14 +46,17 @@ export const posts: Post[] = [
   },
   {
     id: "p-3",
+    kind: "image",
     author: adam,
-    content: "Découverte de React et TypeScript en MBDS !",
+    content: "Découverte de React et Vite en MBDS !",
+    imageUrl: "/favicon.svg",
     createdAt: "2026-12-14T10:00:00Z",
     likes: 25,
     comments: 5,
   },
   {
     id: "p-4",
+    kind: "text",
     author: alice,
     content: "Les composants réutilisables facilitent le développement.",
     createdAt: "2026-12-14T10:30:00Z",
@@ -61,8 +65,10 @@ export const posts: Post[] = [
   },
   {
     id: "p-5",
+    kind: "image",
     author: adam,
-    content: "Prochaine étape : construire le fil d'actualité de Chirpy.",
+    content: "Mon profil GitHub pour suivre mes projets.",
+    imageUrl: "https://github.com/AdamBiloul.png",
     createdAt: "2026-12-14T11:00:00Z",
     likes: 36,
     comments: 8,
