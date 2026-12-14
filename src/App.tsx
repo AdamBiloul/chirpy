@@ -1,11 +1,13 @@
-import { Post } from "./exercices/A1";
+import { EmailField } from "./exercices/A2";
 
 function App() {
   return (
     <main>
       <h1>Chirpy</h1>
-      <Post content="Bonjour, je suis Adam !" />
-      <Post content="Mon premier post React" />
+
+      <EmailField
+        onTrack={() => alert("Champ email sélectionné")}
+      />
     </main>
   );
 }
