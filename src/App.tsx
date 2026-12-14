@@ -1,14 +1,18 @@
 import { CharCount } from "./exercices/A4";
+import { Panel } from "./exercices/A5";
 
 function App() {
   return (
     <main>
       <h1>Chirpy</h1>
 
-      <p><CharCount text="" /></p>
-      <p><CharCount text="A" /></p>
-      <p><CharCount text="Adam" /></p>
-      <p><CharCount text="Bonjour Adam" /></p>
+      <Panel title="À propos">
+        <p>Dev front-end.</p>
+      </Panel>
+
+      <Panel title="Statistiques">
+        <CharCount text="Bonjour" />
+      </Panel>
     </main>
   );
 }
