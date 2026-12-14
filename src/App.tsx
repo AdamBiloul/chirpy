@@ -1,13 +1,24 @@
-import { EmailField } from "./exercices/A2";
+import { Button } from "./exercices/A3";
 
 function App() {
   return (
+    
     <main>
       <h1>Chirpy</h1>
 
-      <EmailField
-        onTrack={() => alert("Champ email sélectionné")}
+      <Button
+        label="Valider"
+        variant="primary"
+        onClick={() => alert("Validation réussie")}
       />
+
+      <Button
+        label="Supprimer"
+        variant="danger"
+        onClick={() => alert("Suppression")}
+      />
+
+      <Button label="Annuler" variant="primary" />
     </main>
   );
 }
