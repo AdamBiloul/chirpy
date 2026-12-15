@@ -12,10 +12,13 @@ export function Form() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input
+      <label>
+        <span className="sr-only">Votre message</span>
+        <input
         name="content"
         placeholder="Écrire un message..."
       />
+      </label>
 
       <button type="submit">
         OK

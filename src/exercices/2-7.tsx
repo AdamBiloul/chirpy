@@ -17,7 +17,10 @@ export function Todos() {
     <ul>
       {todos.map((t) => (
         <li key={t.id}>
-          <input defaultValue={t.text} />
+          <label>
+        <span className="sr-only">Modifier la tâche</span>
+        <input defaultValue={t.text} />
+      </label>
 
           <button
             type="button"

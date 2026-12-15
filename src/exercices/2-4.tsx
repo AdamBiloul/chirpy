@@ -18,11 +18,14 @@ export function SearchablePosts({
 
   return (
     <>
-      <input
+      <label>
+        <span className="sr-only">Rechercher une publication</span>
+        <input
         placeholder="Rechercher une publication..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
+      </label>
 
       <ul>
         {results.map((p) => (
