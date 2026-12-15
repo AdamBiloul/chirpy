@@ -4,20 +4,35 @@ import { Avatar } from "./Avatar";
 
 interface SuggestionItemProps {
   user: User;
+  isFollowing: boolean;
+  onToggleFollow: (userId: string) => void;
 }
 
-export function SuggestionItem({ user }: SuggestionItemProps) {
+export function SuggestionItem({
+  user,
+  isFollowing,
+  onToggleFollow,
+}: SuggestionItemProps) {
   return (
     <li className="user-row">
       <Avatar user={user} size={38} />
 
       <div className="user-row__meta">
-        <strong className="user-row__name">{user.displayName}</strong>
-        <span className="user-row__handle">@{user.username}</span>
+        <strong className="user-row__name">
+          {user.displayName}
+        </strong>
+        <span className="user-row__handle">
+          @{user.username}
+        </span>
       </div>
 
-      <button type="button" className="btn btn--outline btn--sm">
-        Suivre
+      <button
+        type="button"
+        className="btn btn--outline btn--sm"
+        aria-pressed={isFollowing}
+        onClick={() => onToggleFollow(user.id)}
+      >
+        {isFollowing ? "Suivi" : "Suivre"}
       </button>
     </li>
   );

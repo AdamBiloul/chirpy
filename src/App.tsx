@@ -14,6 +14,16 @@ import type { Post } from "./types";
 import "./App.css";
 
 function App() {
+  const [followingIds, setFollowingIds] = useState<string[]>([]);
+
+  function toggleFollow(userId: string) {
+    setFollowingIds((prev) =>
+      prev.includes(userId)
+        ? prev.filter((id) => id !== userId)
+        : [...prev, userId]
+    );
+  }
+
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [query, setQuery] = useState("");
 
@@ -64,8 +74,12 @@ function App() {
 
   return (
     <Layout
-      header={<Header />}
-      sidebar={<Suggestions users={users} />}
+      header={<Header followingCount={followingIds.length} />}
+      sidebar={<Suggestions
+          users={users}
+          followingIds={followingIds}
+          onToggleFollow={toggleFollow}
+        />}
     >
       <NewPostForm onCreate={handleCreate} />
 
