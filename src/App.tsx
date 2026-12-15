@@ -1,4 +1,4 @@
-import { FeedToolbar } from "./components/FeedToolbar";
+import { FeedToolbar, type SortMode } from "./components/FeedToolbar";
 import { useState } from "react";
 import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
@@ -17,11 +17,19 @@ function App() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [query, setQuery] = useState("");
 
-const search = query.trim().toLowerCase();
+  const [sort, setSort] = useState<SortMode>("recent");
 
-const visiblePosts = posts.filter((post) =>
-  post.content.toLowerCase().includes(search)
-);
+  const search = query.trim().toLowerCase();
+
+  const visiblePosts = posts
+    .filter((post) =>
+      post.content.toLowerCase().includes(search)
+    )
+    .sort((a, b) =>
+      sort === "recent"
+        ? Date.parse(b.createdAt) - Date.parse(a.createdAt)
+        : b.likes - a.likes
+    );
 
   function toggleLike(postId: string) {
     setPosts((prev) =>
@@ -62,9 +70,11 @@ const visiblePosts = posts.filter((post) =>
       <NewPostForm onCreate={handleCreate} />
 
    <FeedToolbar
-  query={query}
-  onQueryChange={setQuery}
-/>
+        query={query}
+        onQueryChange={setQuery}
+        sort={sort}
+        onSortChange={setSort}
+      />
 
 {search !== "" && visiblePosts.length === 0 ? (
   <p className="feed-empty" role="status">

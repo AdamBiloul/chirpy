@@ -1,13 +1,19 @@
 import "./FeedToolbar.css";
 
+export type SortMode = "recent" | "popular";
+
 interface FeedToolbarProps {
   query: string;
   onQueryChange: (value: string) => void;
+  sort: SortMode;
+  onSortChange: (value: SortMode) => void;
 }
 
 export function FeedToolbar({
   query,
   onQueryChange,
+  sort,
+  onSortChange,
 }: FeedToolbarProps) {
   return (
     <div className="feed-toolbar">
@@ -22,6 +28,26 @@ export function FeedToolbar({
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
       />
+
+      <div className="segmented">
+        <button
+          type="button"
+          className="segmented__btn"
+          aria-pressed={sort === "recent"}
+          onClick={() => onSortChange("recent")}
+        >
+          Récents
+        </button>
+
+        <button
+          type="button"
+          className="segmented__btn"
+          aria-pressed={sort === "popular"}
+          onClick={() => onSortChange("popular")}
+        >
+          Populaires
+        </button>
+      </div>
     </div>
   );
 }
