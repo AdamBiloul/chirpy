@@ -13,6 +13,7 @@ interface BasePost {
   createdAt: string;
   likes: number;
   comments: number;
+  likedByMe: boolean;
 }
 
 export interface TextPost extends BasePost {
