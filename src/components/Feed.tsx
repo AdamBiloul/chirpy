@@ -4,12 +4,14 @@ import { PostCard } from "./PostCard";
 
 interface FeedProps {
   posts: Post[];
+  onDelete: (postId: string) => void;
   onToggleLike: (postId: string) => void;
 }
 
 export function Feed({
   posts,
   onToggleLike,
+  onDelete,
 }: FeedProps) {
   if (posts.length === 0) {
     return (
@@ -28,6 +30,7 @@ export function Feed({
         <PostCard
           key={post.id}
           post={post}
+          onDelete={() => onDelete(post.id)}
           onToggleLike={() => onToggleLike(post.id)}
         />
       ))}

@@ -57,6 +57,15 @@ function App() {
     );
   }
 
+  function handleDelete(postId: string) {
+    setPosts((prev) =>
+      prev.filter((post) =>
+        post.id !== postId ||
+        post.author.id !== currentUser.id
+      )
+    );
+  }
+
   function handleCreate(content: string) {
     const newPost: Post = {
       id: crypto.randomUUID(),
@@ -98,6 +107,7 @@ function App() {
   <Feed
     posts={visiblePosts}
     onToggleLike={toggleLike}
+    onDelete={handleDelete}
   />
 )}
     </Layout>
