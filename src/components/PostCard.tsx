@@ -7,9 +7,13 @@ import { ImagePostBody } from "./ImagePostBody";
 
 interface PostCardProps {
   post: Post;
+  onToggleLike: () => void;
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({
+  post,
+  onToggleLike,
+}: PostCardProps) {
   return (
     <article className="post-card">
       <PostHeader
@@ -29,6 +33,8 @@ export function PostCard({ post }: PostCardProps) {
       <PostActions
         likes={post.likes}
         comments={post.comments}
+        liked={post.likedByMe}
+        onToggleLike={onToggleLike}
       />
     </article>
   );
