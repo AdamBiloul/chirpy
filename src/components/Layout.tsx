@@ -14,12 +14,12 @@ export function Layout({
 }: LayoutProps) {
   return (
     <div className="layout">
-      {header}
+      <div className="layout__header">{header}</div>
 
-      <div className="layout-content">
-        <main>{children}</main>
-        <aside className="sidebar">{sidebar}</aside>
-      </div>
+      <>
+        <main className="layout__main">{children}</main>
+        <aside className="layout__sidebar">{sidebar}</aside>
+      </>
     </div>
   );
 }

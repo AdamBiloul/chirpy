@@ -8,15 +8,15 @@ interface SuggestionItemProps {
 
 export function SuggestionItem({ user }: SuggestionItemProps) {
   return (
-    <li className="suggestion-item">
+    <li className="user-row">
       <Avatar user={user} size={38} />
 
-      <div className="suggestion-info">
-        <strong>{user.displayName}</strong>
-        <span>@{user.username}</span>
+      <div className="user-row__meta">
+        <strong className="user-row__name">{user.displayName}</strong>
+        <span className="user-row__handle">@{user.username}</span>
       </div>
 
-      <button type="button" className="follow-button">
+      <button type="button" className="btn btn--outline btn--sm">
         Suivre
       </button>
     </li>

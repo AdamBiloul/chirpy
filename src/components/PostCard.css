@@ -1,14 +1,53 @@
+/* Carte d'un post : PostHeader, PostBody et PostActions vivent dedans. */
 .post-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 2px 5px #00000005;
-}
-.post-card {
-  transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration) var(--ease);
+  animation: post-in 240ms var(--ease) both; /* apparition douce d'un post ajouté (jour 2) */
 }
 
 .post-card:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes post-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* --- PostHeader --- */
+.post-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.post-card__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.post-card__name {
+  font-weight: 500;
+}
+
+.post-card__sub {
+  font-size: 14px;
+  color: var(--c-text-muted);
+}
+
+/* --- PostBody --- */
+.post-card__body {
+  font-size: 16px;
+  white-space: pre-wrap; /* respecte les retours à la ligne saisis */
+  overflow-wrap: anywhere; /* coupe les URL et mots très longs */
 }

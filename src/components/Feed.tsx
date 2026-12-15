@@ -9,8 +9,8 @@ interface FeedProps {
 export function Feed({ posts }: FeedProps) {
   if (posts.length === 0) {
     return (
-      <div className="empty-feed">
-        <h2>Aucun post pour l'instant</h2>
+      <div className="feed-empty">
+        <h2 className="feed-empty__title">Aucun post pour l'instant</h2>
         <p>Les prochaines publications apparaîtront ici.</p>
       </div>
     );

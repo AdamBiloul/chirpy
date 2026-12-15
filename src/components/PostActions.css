@@ -1,26 +1,43 @@
 .post-actions {
   display: flex;
-  gap: 12px;
-  border-top: 1px solid #edf0f5;
-  padding-top: 14px;
+  gap: var(--space-2);
+  margin-left: calc(-1 * var(--space-3)); /* aligne l'icône sur le texte du post */
 }
 
-.post-actions button {
-  background: #f1f5f9;
+.post-actions__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-3);
   border: none;
-  border-radius: 20px;
-  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-text-muted);
   font-size: 14px;
-  color: #475569;
-}
-.post-actions button {
-  transition: background 0.2s ease;
-}
-
-.post-actions button:first-child:hover {
-  background: #ffe4e6;
+  font-variant-numeric: tabular-nums; /* le compteur ne « saute » pas en changeant */
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
 }
 
-.post-actions button:last-child:hover {
-  background: #dbeafe;
+.post-actions__btn:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+/* Jour 2 : bouton like actif → <button aria-pressed={post.likedByMe}> */
+.post-actions__btn[aria-pressed="true"] {
+  color: var(--c-primary);
+}
+
+.post-actions__btn[aria-pressed="true"] svg {
+  fill: currentColor;
+  animation: like-pop 280ms var(--ease);
+}
+
+@keyframes like-pop {
+  50% {
+    transform: scale(1.25);
+  }
 }

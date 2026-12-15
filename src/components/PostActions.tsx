@@ -10,11 +10,11 @@ export function PostActions({
 }: PostActionsProps) {
   return (
     <footer className="post-actions">
-      <button type="button">
+      <button type="button" className="post-actions__btn">
         ❤️ {likes}
       </button>
 
-      <button type="button">
+      <button type="button" className="post-actions__btn">
         💬 {comments}
       </button>
     </footer>
