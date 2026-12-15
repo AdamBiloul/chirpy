@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
 import "./NewPostForm.css";
 
@@ -20,8 +20,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         ? "is-warning"
         : "";
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function publish() {
 
     const res = PostSchema.safeParse({ content });
 
@@ -35,6 +34,21 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     setError(null);
   }
 
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    publish();
+  }
+
+  function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+
+      if (!e.repeat && !e.nativeEvent.isComposing) {
+        publish();
+      }
+    }
+  }
+
   return (
     <form
       className="post-form"
@@ -46,6 +60,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
       </label>
 
       <textarea
+        onKeyDown={handleKeyDown}
         id="content"
         placeholder="Quoi de neuf, Adam ?"
         value={content}
