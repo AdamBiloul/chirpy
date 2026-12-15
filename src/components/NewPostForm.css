@@ -1,0 +1,60 @@
+.post-form {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-form textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.post-form textarea:focus {
+  outline: 2px solid var(--c-focus);
+  border-color: var(--c-primary);
+}
+
+.post-form textarea[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+.post-form__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.post-form__counter {
+  font-size: 14px;
+  color: var(--c-text-muted);
+}
+
+.post-form__counter.is-warning {
+  color: var(--c-warning);
+  font-weight: 600;
+}
+
+.post-form__counter.is-over {
+  color: var(--c-error);
+  font-weight: 700;
+}
+
+.post-form__error {
+  color: var(--c-error);
+  font-size: 14px;
+  margin-top: 8px;
+}
