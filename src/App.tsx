@@ -1,3 +1,4 @@
+import { FeedToolbar } from "./components/FeedToolbar";
 import { useState } from "react";
 import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
@@ -14,6 +15,13 @@ import "./App.css";
 
 function App() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [query, setQuery] = useState("");
+
+const search = query.trim().toLowerCase();
+
+const visiblePosts = posts.filter((post) =>
+  post.content.toLowerCase().includes(search)
+);
 
   function toggleLike(postId: string) {
     setPosts((prev) =>
@@ -53,10 +61,21 @@ function App() {
     >
       <NewPostForm onCreate={handleCreate} />
 
-      <Feed
-        posts={posts}
-        onToggleLike={toggleLike}
-      />
+   <FeedToolbar
+  query={query}
+  onQueryChange={setQuery}
+/>
+
+{search !== "" && visiblePosts.length === 0 ? (
+  <p className="feed-empty" role="status">
+    Aucun post ne contient « {query.trim()} ».
+  </p>
+) : (
+  <Feed
+    posts={visiblePosts}
+    onToggleLike={toggleLike}
+  />
+)}
     </Layout>
   );
 }

@@ -1,0 +1,28 @@
+.feed-toolbar {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: 16px;
+}
+
+.feed-toolbar input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+}
+
+.feed-toolbar input:focus {
+  outline: 2px solid var(--c-focus);
+}
+
+.feed-empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--c-text);
+}
