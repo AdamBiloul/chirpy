@@ -1,0 +1,23 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.field__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.field__hint {
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+.field__error {
+  color: #fb7185;
+  font-size: 14px;
+  margin: 0;
+}

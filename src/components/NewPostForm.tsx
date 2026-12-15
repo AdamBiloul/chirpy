@@ -1,3 +1,4 @@
+import { Field } from "./Field";
 import { useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
@@ -55,27 +56,27 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
       onSubmit={handleSubmit}
       noValidate
     >
-      <label htmlFor="content" className="sr-only">
-        Nouvelle publication
-      </label>
-
-      <textarea
-        onKeyDown={handleKeyDown}
+      <Field
         id="content"
-        placeholder="Quoi de neuf, Adam ?"
-        value={content}
-        aria-invalid={error !== null}
-        onChange={(e) => {
-          setContent(e.target.value);
-          setError(null);
-        }}
-      />
-
-      {error && (
-        <p className="post-form__error" role="alert">
-          {error}
-        </p>
-      )}
+        label="Votre message"
+        hint={MAX_POST_LENGTH + " caractères maximum"}
+        error={error}
+      >
+        <textarea
+          id="content"
+          onKeyDown={handleKeyDown}
+          placeholder="Quoi de neuf, Adam ?"
+          value={content}
+          aria-invalid={error !== null}
+          aria-describedby={
+            error ? "content-hint content-error" : "content-hint"
+          }
+          onChange={(e) => {
+            setContent(e.target.value);
+            setError(null);
+          }}
+        />
+      </Field>
 
       <div className="post-form__footer">
         <span className={`post-form__counter ${counterClass}`}>
