@@ -4,6 +4,8 @@ interface PostActionsProps {
   likes: number;
   comments?: number | undefined;
   liked: boolean;
+  favorite: boolean;
+  onToggleFavorite?: () => void;
   canDelete: boolean;
   onEdit?: () => void;
   onDelete?: () => void;
@@ -14,6 +16,8 @@ export function PostActions({
   likes,
   comments,
   liked,
+  favorite,
+  onToggleFavorite,
   onToggleLike,
   canDelete,
   onEdit,
@@ -29,6 +33,16 @@ export function PostActions({
         onClick={onToggleLike}
       >
         {liked ? "♥" : "♡"} {likes}
+      </button>
+
+      <button
+        type="button"
+        className="post-actions__btn"
+        aria-pressed={favorite}
+        disabled={!onToggleFavorite}
+        onClick={onToggleFavorite}
+      >
+        <span aria-hidden="true">{favorite ? "★" : "☆"}</span> Favori
       </button>
 
       {comments !== undefined && (

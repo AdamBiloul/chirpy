@@ -1,0 +1,94 @@
+diff --git a/src/routes/posts.ts b/src/routes/posts.ts
+index 056931a..32a32ae 100644
+--- a/src/routes/posts.ts
++++ b/src/routes/posts.ts
+@@ -86,4 +86,57 @@ router.post("/:id/like", optionalAuth, requireAuth, (req, res) => {
+   res.json(toPostView(post, author, userId));
+ });
+
++router.delete("/:id", optionalAuth, requireAuth, (req, res) => {
++  const post = store.posts.get(req.params.id);
++  if (!post) {
++    res.status(404).json({ error: "Post introuvable" });
++    return;
++  }
++  if (post.authorId !== req.auth!.sub) {
++    res.status(403).json({ error: "Suppression interdite" });
++    return;
++  }
++  store.posts.delete(post.id);
++  res.sendStatus(204);
++});
++
++router.patch("/:id", optionalAuth, requireAuth, (req, res) => {
++  const post = store.posts.get(req.params.id);
++  if (!post) {
++    res.status(404).json({ error: "Post introuvable" });
++    return;
++  }
++  if (post.authorId !== req.auth!.sub) {
++    res.status(403).json({ error: "Modification interdite" });
++    return;
++  }
++  const parsed = createPostSchema.safeParse(req.body);
++  if (!parsed.success) {
++    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Texte invalide" });
++    return;
++  }
++  post.content = parsed.data.content;
++  res.sendStatus(204);
++});
++
++router.post("/:id/favorite", optionalAuth, requireAuth, (req, res) => {
++  const userId = req.auth!.sub;
++  if (!store.users.has(userId)) {
++    res.status(401).json({ error: "Session expirée" });
++    return;
++  }
++  const post = store.posts.get(req.params.id);
++  if (!post) {
++    res.status(404).json({ error: "Post introuvable" });
++    return;
++  }
++  const favorites = post.favoritedBy ??= new Set<string>();
++  if (favorites.has(userId)) {
++    favorites.delete(userId);
++  } else {
++    favorites.add(userId);
++  }
++  res.sendStatus(204);
++});
++
+ export default router;
+diff --git a/src/types.ts b/src/types.ts
+index fc97074..21f6152 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -21,6 +21,7 @@ export interface Post {
+   content: string;
+   createdAt: string;
+   likedBy: string[];
++  favoritedBy?: Set<string>;
+ }
+
+ export interface PostView {
+@@ -30,6 +31,7 @@ export interface PostView {
+   createdAt: string;
+   likes: number;
+   likedByMe: boolean;
++  favoritedByMe: boolean;
+ }
+
+ export interface AuthPayload {
+diff --git a/src/views.ts b/src/views.ts
+index 9e28132..dacd33e 100644
+--- a/src/views.ts
++++ b/src/views.ts
+@@ -17,6 +17,7 @@ export function toPostView(post: Post, author: User, currentUserId: string | und
+     content: post.content,
+     createdAt: post.createdAt,
+     likes: post.likedBy.length,
++    favoritedByMe: currentUserId !== undefined && post.favoritedBy?.has(currentUserId) === true,
+     likedByMe: currentUserId !== undefined && post.likedBy.includes(currentUserId),
+   };
+ }

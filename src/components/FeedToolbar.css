@@ -28,6 +28,7 @@
 }
 
 .segmented {
+  flex-wrap: wrap;
   display: flex;
   gap: 8px;
   margin-top: 14px;

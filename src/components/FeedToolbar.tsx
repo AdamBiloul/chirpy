@@ -1,6 +1,6 @@
 import "./FeedToolbar.css";
 
-export type SortMode = "recent" | "popular";
+export type SortMode = "recent" | "popular" | "favorites";
 
 interface FeedToolbarProps {
   query: string;
@@ -46,6 +46,14 @@ export function FeedToolbar({
           onClick={() => onSortChange("popular")}
         >
           Populaires
+        </button>
+        <button
+          type="button"
+          className="segmented__btn"
+          aria-pressed={sort === "favorites"}
+          onClick={() => onSortChange("favorites")}
+        >
+          Favoris
         </button>
       </div>
     </div>

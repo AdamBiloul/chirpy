@@ -39,10 +39,11 @@ function App() {
 
   const visiblePosts = posts
     .filter((post) =>
+      (sort !== "favorites" || post.favoritedByMe) &&
       post.content.toLowerCase().includes(search)
     )
     .sort((a, b) =>
-      sort === "recent"
+      sort !== "popular"
         ? Date.parse(b.createdAt) - Date.parse(a.createdAt)
         : b.likes - a.likes
     );
@@ -76,6 +77,8 @@ function App() {
         <p className="feed-empty" role="status">
           Aucun post ne contient « {query.trim()} ».
         </p>
+      ) : sort === "favorites" && visiblePosts.length === 0 ? (
+        <p className="feed-empty" role="status">Aucun favori pour le moment.</p>
       ) : (
         <Feed
           posts={visiblePosts}

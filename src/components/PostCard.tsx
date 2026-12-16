@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PostSchema } from "../schemas/post";
+import { useToggleFavorite } from "../hooks/useToggleFavorite";
 import { useEditPost } from "../hooks/useEditPost";
 import "./NewPostForm.css";
 import "./PostCard.css";
@@ -24,6 +25,7 @@ export function PostCard({
 }: PostCardProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const edit = useEditPost();
+  const favorite = useToggleFavorite();
   const result = PostSchema.safeParse({ content: draft });
 
   if (canEdit && draft !== null) {
@@ -79,7 +81,10 @@ export function PostCard({
         <PostBody content={post.content} />
       )}
 
+      {favorite.error && <p role="alert">{favorite.error.message}</p>}
       <PostActions
+        favorite={post.favoritedByMe}
+        onToggleFavorite={favorite.isPending ? undefined : () => favorite.mutate(post.id)}
         onEdit={canEdit ? () => setDraft(post.content) : undefined}
         likes={post.likes}
         comments={post.comments}

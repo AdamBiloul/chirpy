@@ -1,0 +1,50 @@
+# Chirpy • TP3
+
+Le dépôt contient le client React. Le serveur du cours au commit `decbe63` fournit la lecture, la création et les likes. Le fichier [backend.patch](backend.patch) ajoute les trois routes de la partie 4 dans un dépôt séparé.
+
+## Premier lancement
+
+Depuis la racine de Chirpy, dans un premier terminal, installer une copie du backend à côté du client. Ces commandes supposent que le dossier `../chirpy-backend` est disponible pour un nouveau clone.
+
+```sh
+git clone https://github.com/REACT2627/backend.git ../chirpy-backend &&
+git -C ../chirpy-backend checkout --detach decbe63 &&
+git -C ../chirpy-backend apply --check "$PWD/tp3/backend.patch" &&
+git -C ../chirpy-backend apply "$PWD/tp3/backend.patch" &&
+cd ../chirpy-backend &&
+npm ci &&
+npm run typecheck &&
+DELAY_MS=400 npm run dev
+```
+
+Dans un deuxième terminal, depuis la racine du client, lancer la session de démonstration d’Alice.
+
+```sh
+npm ci &&
+sh tp3/dev-alice.sh
+```
+
+Ouvrir [Chirpy](http://localhost:5173). Le script utilise le compte de démonstration fourni dans le backend et passe le jeton à Vite pour la durée du processus. Il ne modifie pas les fichiers d’environnement.
+
+Les données restent disponibles après un rechargement du navigateur. Le serveur les conserve en mémoire. Après un redémarrage du serveur, les identifiants changent et il faut relancer `sh tp3/dev-alice.sh`.
+
+## Partie 4
+
+| Action | Requête | Comportement |
+| --- | --- | --- |
+| Supprimer | `DELETE /posts/:id` | Le serveur vérifie que le compte connecté est l’auteur. |
+| Modifier | `PATCH /posts/:id` | Seul l’auteur peut enregistrer le champ `content` de 1 à 280 caractères après suppression des espaces extérieurs. |
+| Basculer un favori | `POST /posts/:id/favorite` | Chaque compte a ses propres favoris. La réponse à la lecture expose `favoritedByMe`. |
+
+Ces trois mutations renvoient HTTP 204 en cas de succès. TanStack Query invalide alors la requête `["posts"]`. Le filtre Favoris combine les données du serveur et la recherche, du plus récent au plus ancien.
+
+## Vérifications
+
+```sh
+npm run build && npm run lint
+sh tp3/test-api.sh
+```
+
+Le test utilise Python 3 et les comptes de démonstration Alice et Bob. Il crée une publication temporaire et la supprime à la fin. Pour utiliser un autre port local, le passer en argument.
+
+Dans le navigateur, créer une publication, essayer d’annuler puis enregistrer une modification. Ajouter la publication aux favoris, actualiser et sélectionner à nouveau Favoris. Vérifier le texte, puis retirer le favori et supprimer la publication depuis Récents.
