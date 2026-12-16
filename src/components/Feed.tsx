@@ -40,6 +40,7 @@ export function Feed({
         <PostCard
           key={post.id}
           post={post}
+          canEdit={me.data?.id === post.author.id}
           onDelete={me.data?.id === post.author.id && !remove.isPending
             ? () => remove.mutate(post.id)
             : undefined}
