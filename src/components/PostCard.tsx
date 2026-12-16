@@ -1,4 +1,3 @@
-import { currentUser } from "../data/seed";
 import "./PostCard.css";
 import type { Post } from "../types";
 import { PostHeader } from "./PostHeader";
@@ -38,7 +37,7 @@ export function PostCard({
         comments={post.comments}
         liked={post.likedByMe}
         onToggleLike={onToggleLike}
-        canDelete={post.author.id === currentUser.id}
+        canDelete={Boolean(onDelete)}
         onDelete={onDelete}
       />
     </article>

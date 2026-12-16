@@ -4,7 +4,9 @@ import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
 import { Layout } from "./components/Layout";
 import { Suggestions } from "./components/Suggestions";
-import { users } from "./data/seed";
+import { NewPostForm } from "./components/NewPostForm";
+import { useCreatePost } from "./hooks/useCreatePost";
+import { useToggleLike } from "./hooks/useToggleLike";
 import { usePosts } from "./hooks/usePosts";
 import "./App.css";
 
@@ -19,13 +21,19 @@ function App() {
     );
   }
 
-  const { posts, loading, error } = usePosts();
+  const { data: posts = [], isPending, error } = usePosts();
+  const createPost = useCreatePost();
+  const toggleLike = useToggleLike();
   const [query, setQuery] = useState("");
 
   const [sort, setSort] = useState<SortMode>("recent");
 
-  if (loading) return <p role="status">Chargement…</p>;
+  if (isPending) return <p role="status">Chargement…</p>;
   if (error) return <p role="alert">Erreur : {error.message}</p>;
+
+  const users = Array.from(
+    new Map(posts.map(({ author }) => [author.id, author] as const)).values()
+  );
 
   const search = query.trim().toLowerCase();
 
@@ -50,6 +58,12 @@ function App() {
         />
       }
     >
+      <NewPostForm
+        onCreate={(content, onSuccess) => createPost.mutate(content, { onSuccess })}
+        pending={createPost.isPending}
+        serverError={createPost.error?.message}
+        onEdit={createPost.reset}
+      />
       <FeedToolbar
         query={query}
         onQueryChange={setQuery}
@@ -57,12 +71,16 @@ function App() {
         onSortChange={setSort}
       />
 
+      {toggleLike.error && <p role="alert">{toggleLike.error.message}</p>}
       {search !== "" && visiblePosts.length === 0 ? (
         <p className="feed-empty" role="status">
           Aucun post ne contient « {query.trim()} ».
         </p>
       ) : (
-        <Feed posts={visiblePosts} />
+        <Feed
+          posts={visiblePosts}
+          onToggleLike={toggleLike.isPending ? undefined : (id) => toggleLike.mutate(id)}
+        />
       )}
     </Layout>
   );

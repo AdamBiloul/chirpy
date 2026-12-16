@@ -5,13 +5,17 @@ import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  onCreate: (content: string, onSuccess: () => void) => void;
+  pending: boolean;
+  serverError: string | undefined;
+  onEdit: () => void;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({ onCreate, pending, serverError, onEdit }: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
+  const message = error ?? serverError ?? null;
   const remaining = MAX_POST_LENGTH - content.length;
 
   const counterClass =
@@ -22,6 +26,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         : "";
 
   function publish() {
+    if (pending) return;
 
     const res = PostSchema.safeParse({ content });
 
@@ -30,9 +35,8 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
       return;
     }
 
-    onCreate(res.data.content);
-    setContent("");
     setError(null);
+    onCreate(res.data.content, () => setContent(""));
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -60,18 +64,20 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         id="content"
         label="Votre message"
         hint={MAX_POST_LENGTH + " caractères maximum"}
-        error={error}
+        error={message}
       >
         <textarea
           id="content"
           onKeyDown={handleKeyDown}
-          placeholder="Quoi de neuf, Adam ?"
+          placeholder="Quoi de neuf ?"
           value={content}
-          aria-invalid={error !== null}
+          readOnly={pending}
+          aria-invalid={message !== null}
           aria-describedby={
-            error ? "content-hint content-error" : "content-hint"
+            message ? "content-hint content-error" : "content-hint"
           }
           onChange={(e) => {
+            if (serverError) onEdit();
             setContent(e.target.value);
             setError(null);
           }}
@@ -86,9 +92,9 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         <button
           type="submit"
           className="btn btn--primary"
-          disabled={content.trim().length === 0}
+          disabled={pending || content.trim().length === 0}
         >
-          Poster
+          {pending ? "Envoi…" : "Poster"}
         </button>
       </div>
     </form>
