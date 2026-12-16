@@ -5,8 +5,8 @@ interface PostActionsProps {
   comments?: number | undefined;
   liked: boolean;
   canDelete: boolean;
-  onDelete: () => void;
-  onToggleLike: () => void;
+  onDelete?: () => void;
+  onToggleLike?: () => void;
 }
 
 export function PostActions({
@@ -23,6 +23,7 @@ export function PostActions({
         type="button"
         className="post-actions__btn"
         aria-pressed={liked}
+        disabled={!onToggleLike}
         onClick={onToggleLike}
       >
         {liked ? "♥" : "♡"} {likes}
@@ -33,7 +34,7 @@ export function PostActions({
           💬 {comments}
         </button>
       )}
-      {canDelete && (
+      {canDelete && onDelete && (
         <button
           type="button"
           className="post-actions__btn post-actions__delete"

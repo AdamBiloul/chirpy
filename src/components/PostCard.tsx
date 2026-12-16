@@ -8,8 +8,8 @@ import { ImagePostBody } from "./ImagePostBody";
 
 interface PostCardProps {
   post: Post;
-  onDelete: () => void;
-  onToggleLike: () => void;
+  onDelete?: () => void;
+  onToggleLike?: () => void;
 }
 
 export function PostCard({
