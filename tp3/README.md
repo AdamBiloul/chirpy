@@ -17,16 +17,20 @@ npm run typecheck &&
 DELAY_MS=400 npm run dev
 ```
 
-Dans un deuxième terminal, depuis la racine du client, lancer la session de démonstration d’Alice.
+Dans un deuxième terminal, depuis la racine du client, démarrer Vite.
 
 ```sh
 npm ci &&
-sh tp3/dev-alice.sh
+npm run dev -- --port 5173 --strictPort
 ```
 
-Ouvrir [Chirpy](http://localhost:5173). Le script utilise le compte de démonstration fourni dans le backend et passe le jeton à Vite pour la durée du processus. Il ne modifie pas les fichiers d’environnement.
+Ouvrir [Chirpy](http://localhost:5173). Utiliser le compte de démonstration `alice` avec le mot de passe `alice123`, ou `bob` avec `bob123`. Le client utilise par défaut `http://localhost:3001`. Seule l’adresse du serveur peut être configurée avec `VITE_API_URL`.
 
-Les données restent disponibles après un rechargement du navigateur. Le serveur les conserve en mémoire. Après un redémarrage du serveur, les identifiants changent et il faut relancer `sh tp3/dev-alice.sh`.
+## Session du navigateur
+
+Le formulaire appelle `POST /auth/login`. Le module `src/api/auth.ts` enregistre le jeton sous la clé `chirpy.token` de localStorage. Le client API le relit à chaque requête authentifiée. Le bouton Déconnexion efface la clé et le cache TanStack Query.
+
+Les données restent disponibles après un rechargement du navigateur. Le serveur les conserve en mémoire. Après un redémarrage du serveur, les identifiants changent. Cliquer sur « Se reconnecter » puis ouvrir une nouvelle session.
 
 ## Partie 4
 

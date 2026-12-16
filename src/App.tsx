@@ -1,5 +1,10 @@
 import { FeedToolbar, type SortMode } from "./components/FeedToolbar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { getToken, clearToken } from "./api/auth";
+import { apiFetch } from "./api/client";
+import { LoginForm } from "./components/LoginForm";
+import type { User } from "./types";
 import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
 import { Layout } from "./components/Layout";
@@ -11,6 +16,45 @@ import { usePosts } from "./hooks/usePosts";
 import "./App.css";
 
 function App() {
+  const client = useQueryClient();
+  const [connected, setConnected] = useState(() => Boolean(getToken()));
+  const me = useQuery({
+    queryKey: ["me"],
+    enabled: connected,
+    retry: false,
+    queryFn: async ({ signal }): Promise<User> =>
+      (await apiFetch("/auth/me", { signal })).json(),
+  });
+
+  useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key === "chirpy.token" || event.key === null) window.location.reload();
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  function logout() {
+    clearToken();
+    client.clear();
+    setConnected(false);
+  }
+
+  if (!connected) return <LoginForm onLogin={() => setConnected(true)} />;
+  if (me.isPending) return <p role="status">Connexion…</p>;
+  if (me.error) return (
+    <main className="login">
+      <div>
+        <p role="alert">{me.error.message}</p>
+        <button className="btn btn--outline" onClick={() => me.refetch()}>Réessayer</button>
+        <button className="btn btn--primary" onClick={logout}>Se reconnecter</button>
+      </div>
+    </main>
+  );
+  return <Timeline me={me.data} logout={logout} />;
+}
+
+function Timeline({ me, logout }: { me: User; logout: () => void }) {
   const [followingIds, setFollowingIds] = useState<string[]>([]);
 
   function toggleFollow(userId: string) {
@@ -36,7 +80,7 @@ function App() {
 
   return (
     <Layout
-      header={<Header followingCount={followingIds.length} />}
+      header={<Header followingCount={followingIds.length} username={me.username} onLogout={logout} />}
       sidebar={
         <Suggestions
           users={users}
@@ -72,6 +116,7 @@ function App() {
         <p className="feed-empty" role="status">Aucun favori pour le moment.</p>
       ) : (
         <Feed
+          currentUserId={me.id}
           posts={visiblePosts}
           onToggleLike={toggleLike.isPending ? undefined : (id) => toggleLike.mutate(id)}
         />

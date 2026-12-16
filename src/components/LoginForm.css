@@ -1,0 +1,37 @@
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  padding: var(--space-4);
+}
+
+.login form {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 390px);
+  padding: var(--space-6);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.login label {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.login input {
+  width: 100%;
+  min-width: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  padding: var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.login [role="alert"] {
+  color: var(--c-error);
+}
