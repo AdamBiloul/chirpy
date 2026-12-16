@@ -5,6 +5,7 @@ interface PostActionsProps {
   comments?: number | undefined;
   liked: boolean;
   canDelete: boolean;
+  onEdit?: () => void;
   onDelete?: () => void;
   onToggleLike?: () => void;
 }
@@ -15,6 +16,7 @@ export function PostActions({
   liked,
   onToggleLike,
   canDelete,
+  onEdit,
   onDelete,
 }: PostActionsProps) {
   return (
@@ -32,6 +34,11 @@ export function PostActions({
       {comments !== undefined && (
         <button type="button" className="post-actions__btn">
           💬 {comments}
+        </button>
+      )}
+      {onEdit && (
+        <button type="button" className="post-actions__btn" onClick={onEdit}>
+          Modifier
         </button>
       )}
       {canDelete && onDelete && (
