@@ -48,3 +48,9 @@ sh tp3/test-api.sh
 Le test utilise Python 3 et les comptes de démonstration Alice et Bob. Il crée une publication temporaire et la supprime à la fin. Pour utiliser un autre port local, le passer en argument.
 
 Dans le navigateur, créer une publication, essayer d’annuler puis enregistrer une modification. Ajouter la publication aux favoris, actualiser et sélectionner à nouveau Favoris. Vérifier le texte, puis retirer le favori et supprimer la publication depuis Récents.
+
+## Likes et pagination
+
+Le compteur de likes change dès le clic dans les pages mises en cache. Si la mutation échoue, le client restaure les champs du like puis redemande les publications au serveur.
+
+Le fil utilise `useInfiniteQuery` et le bouton « Charger plus ». Le serveur applique la recherche et le tri avant de découper le résultat en pages de 10. Par exemple, `GET /posts?limit=10&offset=10&sort=popular` renvoie la deuxième page du classement. L’en-tête `X-Has-More` indique si une page supplémentaire existe. Sans paramètres, la route conserve le comportement initial.

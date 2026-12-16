@@ -4,6 +4,7 @@ set -eu
 python3 - "${1:-3001}" <<'PY'
 import json
 import sys
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -29,6 +30,19 @@ def login(name):
     return api("POST", "/auth/login", data={"username": name, "password": name+"123"})["token"]
 
 alice, bob = login("alice"), login("bob")
+posts = api("GET", "/posts", alice)
+first = api("GET", "/posts?limit=10&offset=0", alice)
+second = api("GET", "/posts?limit=10&offset=10", alice)
+assert first == posts[:10] and second == posts[10:20]
+assert api("GET", "/posts?limit=10&offset=" + str(len(posts)), alice) == []
+api("GET", "/posts?limit=0", alice, expected=400)
+api("GET", "/posts?offset=-1", alice, expected=400)
+popular = api("GET", "/posts?sort=popular&limit=10", alice)
+assert popular == sorted(posts, key=lambda p: -p["likes"])[:10]
+if posts:
+    oldest = posts[-1]
+    query = quote(oldest["content"].upper())
+    assert oldest in api("GET", "/posts?limit=10&search=" + query, alice)
 post = api("POST", "/posts", alice, {"content": "Test temporaire TP3"}, 201)
 route = "/posts/" + post["id"]
 try:
@@ -44,6 +58,9 @@ try:
         return next(p for p in api("GET", "/posts", token) if p["id"] == post["id"])
     assert read_post(bob)["favoritedByMe"] is True
     assert read_post(alice)["favoritedByMe"] is False
+    favorites = "/posts?sort=favorites&search=" + quote("test édité")
+    assert any(p["id"] == post["id"] for p in api("GET", favorites, bob))
+    assert all(p["id"] != post["id"] for p in api("GET", favorites, alice))
     api("POST", route + "/like", bob)
     assert read_post(bob)["favoritedByMe"] and read_post(bob)["likedByMe"]
     api("POST", route + "/favorite", bob, expected=204)
@@ -52,5 +69,5 @@ finally:
     api("DELETE", route, alice, expected=204)
 api("GET", route, alice, expected=404)
 api("POST", route + "/favorite", bob, expected=404)
-print("E1, E2, E3 OK. Publication temporaire supprimée.")
+print("E1, E2, E3 et pagination OK. Publication temporaire supprimée.")
 PY
