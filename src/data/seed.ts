@@ -1,6 +1,7 @@
 import type { Post, User } from "../types";
 
 const alice: User = {
+  createdAt: "2026-01-15T10:00:00.000Z", // Date fictive du jeu local
   id: "u-1",
   username: "alice",
   displayName: "Alice Martin",
@@ -9,6 +10,7 @@ const alice: User = {
 };
 
 const bob: User = {
+  createdAt: "2026-01-15T10:00:00.000Z", // Date fictive du jeu local
   id: "u-2",
   username: "bob",
   displayName: "Bob Diallo",
@@ -17,6 +19,7 @@ const bob: User = {
 };
 
 const adam: User = {
+  createdAt: "2026-01-15T10:00:00.000Z", // Date fictive du jeu local
   id: "u-3",
   username: "AdamBiloul",
   displayName: "Adam Biloul",

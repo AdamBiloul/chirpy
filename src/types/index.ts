@@ -2,7 +2,8 @@ export interface User {
   id: string;
   username: string;
   displayName: string;
-  avatarUrl: string;
+  createdAt: string;
+  avatarUrl?: string;
   bio: string;
 }
 
@@ -12,12 +13,12 @@ interface BasePost {
   content: string;
   createdAt: string;
   likes: number;
-  comments: number;
+  comments?: number;
   likedByMe: boolean;
 }
 
 export interface TextPost extends BasePost {
-  kind: "text";
+  kind?: "text";
 }
 
 export interface ImagePost extends BasePost {

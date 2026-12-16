@@ -2,7 +2,7 @@ import "./PostActions.css";
 
 interface PostActionsProps {
   likes: number;
-  comments: number;
+  comments?: number | undefined;
   liked: boolean;
   canDelete: boolean;
   onDelete: () => void;
@@ -28,12 +28,11 @@ export function PostActions({
         {liked ? "♥" : "♡"} {likes}
       </button>
 
-      <button
-        type="button"
-        className="post-actions__btn"
-      >
-        💬 {comments}
-      </button>
+      {comments !== undefined && (
+        <button type="button" className="post-actions__btn">
+          💬 {comments}
+        </button>
+      )}
       {canDelete && (
         <button
           type="button"
