@@ -1,8 +1,7 @@
 import { FeedToolbar, type SortMode } from "./components/FeedToolbar";
-import { useEffect, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getToken, clearToken } from "./api/auth";
-import { apiFetch } from "./api/client";
+import { useState } from "react";
+import { AuthProvider } from "./context/AuthProvider";
+import { useAuth } from "./context/AuthContext";
 import { LoginForm } from "./components/LoginForm";
 import type { User } from "./types";
 import { Header } from "./components/Header";
@@ -16,42 +15,14 @@ import { usePosts } from "./hooks/usePosts";
 import "./App.css";
 
 function App() {
-  const client = useQueryClient();
-  const [connected, setConnected] = useState(() => Boolean(getToken()));
-  const me = useQuery({
-    queryKey: ["me"],
-    enabled: connected,
-    retry: false,
-    queryFn: async ({ signal }): Promise<User> =>
-      (await apiFetch("/auth/me", { signal })).json(),
-  });
+  return <AuthProvider><Session /></AuthProvider>;
+}
 
-  useEffect(() => {
-    function sync(event: StorageEvent) {
-      if (event.key === "chirpy.token" || event.key === null) window.location.reload();
-    }
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, []);
-
-  function logout() {
-    clearToken();
-    client.clear();
-    setConnected(false);
-  }
-
-  if (!connected) return <LoginForm onLogin={() => setConnected(true)} />;
-  if (me.isPending) return <p role="status">Connexion…</p>;
-  if (me.error) return (
-    <main className="login">
-      <div>
-        <p role="alert">{me.error.message}</p>
-        <button className="btn btn--outline" onClick={() => me.refetch()}>Réessayer</button>
-        <button className="btn btn--primary" onClick={logout}>Se reconnecter</button>
-      </div>
-    </main>
-  );
-  return <Timeline me={me.data} logout={logout} />;
+function Session() {
+  const { status, user, logout } = useAuth();
+  if (status === "loading") return <p role="status">Vérification de la session…</p>;
+  if (!user) return <LoginForm />;
+  return <Timeline me={user} logout={logout} />;
 }
 
 function Timeline({ me, logout }: { me: User; logout: () => void }) {

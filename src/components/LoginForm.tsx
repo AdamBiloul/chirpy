@@ -1,30 +1,20 @@
 import { useState, type FormEvent } from "react";
-import { apiFetch } from "../api/client";
-import { saveToken } from "../api/auth";
+import { useAuth } from "../context/AuthContext";
 import "./LoginForm.css";
 
-export function LoginForm({ onLogin }: { onLogin: () => void }) {
+export function LoginForm() {
+  const { login } = useAuth();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
-  async function login(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
     const form = new FormData(event.currentTarget);
     setPending(true);
     setError("");
     try {
-      const response = await apiFetch("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({
-          username: String(form.get("username")).trim(),
-          password: form.get("password"),
-        }),
-      });
-      const { token }: { token: unknown } = await response.json();
-      if (typeof token !== "string" || !token) throw new Error("Session invalide");
-      saveToken(token);
-      onLogin();
+      await login(String(form.get("username")).trim(), String(form.get("password")));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Connexion impossible");
     } finally {
@@ -34,7 +24,7 @@ export function LoginForm({ onLogin }: { onLogin: () => void }) {
 
   return (
     <main className="login">
-      <form onSubmit={login}>
+      <form onSubmit={handleSubmit}>
         <h1>Chirpy</h1>
         <p>Connecte-toi pour retrouver ton fil et tes favoris.</p>
         <label>Nom d’utilisateur
