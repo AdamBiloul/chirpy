@@ -1,11 +1,11 @@
-import { getToken } from "./auth";
+export const TOKEN_KEY = "chirpy.token";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
   const headers = new Headers(options.headers);
   if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
-  const token = path === "/auth/login" ? null : getToken();
+  const token = localStorage.getItem(TOKEN_KEY);
   if (token && !headers.has("Authorization")) {
     headers.set("Authorization", "Bearer " + token);
   }

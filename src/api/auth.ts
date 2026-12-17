@@ -1,4 +1,4 @@
-const TOKEN_KEY = "chirpy.token";
+import { TOKEN_KEY } from "./client";
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
