@@ -33,6 +33,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [queryClient]);
 
   useEffect(() => {
+    window.addEventListener("chirpy:logout", logout);
+    return () => window.removeEventListener("chirpy:logout", logout);
+  }, [logout]);
+
+  useEffect(() => {
     function sync(event: StorageEvent) {
       if (event.key === TOKEN_KEY || event.key === null) window.location.reload();
     }

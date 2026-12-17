@@ -43,3 +43,14 @@
 @media (max-width: 800px) {
   .header__tagline { display: none; }
 }
+
+.header__nav a.active {
+  color: var(--c-primary);
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+
+.header__logo.active {
+  box-shadow: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-primary);
+}
