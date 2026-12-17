@@ -13,3 +13,8 @@
   display: block;
   margin: 20px auto;
 }
+
+.following-count {
+  color: var(--c-text-muted);
+  margin-bottom: var(--space-3);
+}

@@ -43,13 +43,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!localStorage.getItem(TOKEN_KEY)) return;
     const controller = new AbortController();
+    // Un second F5 pendant la vérification ne doit pas effacer la session.
+    const cancel = () => controller.abort();
+    window.addEventListener("pagehide", cancel);
     apiFetch("/auth/me", { signal: controller.signal })
       .then(response => response.json())
       .then((user: User) => dispatch({ type: "login", user }))
       .catch((error: Error) => {
-        if (error.name !== "AbortError") logout();
+        if (!controller.signal.aborted && error.name !== "AbortError") logout();
       });
-    return () => controller.abort();
+    return () => {
+      window.removeEventListener("pagehide", cancel);
+      cancel();
+    };
   }, [logout]);
 
   async function authenticate(path: string, body: object) {

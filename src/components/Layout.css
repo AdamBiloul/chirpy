@@ -49,3 +49,17 @@
     position: static;
   }
 }
+
+.layout:not(:has(.layout__sidebar)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "header" "main";
+}
+
+.layout__main {
+  overflow-wrap: anywhere;
+}
+
+.layout:not(:has(.layout__sidebar)) .layout__main {
+  width: min(100%, 680px);
+  justify-self: center;
+}

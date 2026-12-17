@@ -208,3 +208,5 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+a { color: var(--c-accent); }

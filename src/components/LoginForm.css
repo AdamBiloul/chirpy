@@ -1,7 +1,8 @@
 .login {
   display: grid;
   place-items: center;
-  min-height: 90vh;
+  min-height: 65vh;
+  grid-template-columns: minmax(0, 1fr);
   padding: var(--space-4);
 }
 
@@ -9,7 +10,7 @@
   display: grid;
   gap: var(--space-4);
   width: min(100%, 390px);
-  padding: var(--space-6);
+  padding: clamp(16px, 5vw, 32px);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
   background: var(--c-surface);

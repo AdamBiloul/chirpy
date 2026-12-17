@@ -1,27 +1,26 @@
+import { Link } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import "./Header.css";
 
-interface HeaderProps {
-  followingCount: number;
-  username: string;
-  onLogout: () => void;
-}
-
-export function Header({ followingCount, username, onLogout }: HeaderProps) {
+export function Header() {
+  const { user, logout } = useAuth();
   return (
     <header className="header">
+      <Link to="/feed" className="header__logo" aria-label="Chirpy, accueil">C</Link>
       <h1 className="header__title">Chirpy</h1>
-
-      <p className="header__tagline">
-        Partagez vos idées, connectez vos passions.
-      </p>
-
-      <p className="header__tagline" aria-live="polite">
-        Vous suivez {followingCount} compte{followingCount !== 1 ? "s" : ""}
-      </p>
-      <span className="header__account">@{username}</span>
-      <button type="button" className="btn btn--outline btn--sm" onClick={onLogout}>
-        Déconnexion
-      </button>
+      <p className="header__tagline">Partagez vos idées, connectez vos passions.</p>
+      <nav className="header__nav">
+        {user ? (
+          <>
+            <Link to={`/profile/${user.username}`}>@{user.username}</Link>
+            <button type="button" className="btn btn--outline btn--sm" onClick={logout}>
+              Déconnexion
+            </button>
+          </>
+        ) : (
+          <Link to="/login">Connexion</Link>
+        )}
+      </nav>
     </header>
   );
 }
