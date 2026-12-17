@@ -1,0 +1,14 @@
+.profile {
+  display: grid;
+  gap: var(--space-2);
+  background: var(--c-surface);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+}
+
+.profile__stats {
+  color: var(--c-accent);
+  font-weight: 600;
+}

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate, type Location } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, type Location } from "react-router";
 import { Field } from "../components/Field";
 import { Header } from "../components/Header";
 import { Layout } from "../components/Layout";
@@ -7,7 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import "../components/LoginForm.css";
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { status, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: Location } | null)?.from ?? "/feed";
@@ -27,10 +27,13 @@ export function LoginPage() {
       navigate(from, { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Connexion impossible");
-    } finally {
       setPending(false);
     }
   }
+
+  if (status === "loading") return <p role="status">Vérification de la session…</p>;
+  // Pendant l'envoi, handleSubmit choisit la destination après authentification.
+  if (status === "authed" && !pending) return <Navigate to="/feed" replace />;
 
   return (
     <Layout header={<Header />}>

@@ -8,7 +8,7 @@ export interface PostPage {
   nextOffset?: number;
 }
 
-export function usePosts(sort: SortMode, search: string) {
+export function usePosts(sort: SortMode = "recent", search = "") {
   return useInfiniteQuery({
     queryKey: ["posts", sort, search],
     initialPageParam: 0,

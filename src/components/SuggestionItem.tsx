@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./SuggestionItem.css";
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
@@ -18,9 +19,9 @@ export function SuggestionItem({
       <Avatar user={user} size={38} />
 
       <div className="user-row__meta">
-        <strong className="user-row__name">
+        <Link to={`/profile/${user.username}`} className="user-row__name">
           {user.displayName}
-        </strong>
+        </Link>
         <span className="user-row__handle">
           @{user.username}
         </span>
