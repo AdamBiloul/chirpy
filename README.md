@@ -1,5 +1,7 @@
 # Chirpy
 
+[Installation du TP4 avec SQLite et test de persistance](tp4/README.md)
+
 [Installation du TP3, patch du backend et tests](tp3/README.md)
 
 # React + TypeScript + Vite
