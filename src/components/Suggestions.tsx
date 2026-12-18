@@ -5,7 +5,7 @@ import { SuggestionItem } from "./SuggestionItem";
 interface SuggestionsProps {
   users: User[];
   followingIds: string[];
-  onToggleFollow: (userId: string) => void;
+  onToggleFollow?: (userId: string) => void;
 }
 
 export function Suggestions({

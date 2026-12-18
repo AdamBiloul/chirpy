@@ -43,9 +43,17 @@ async function request(path, method = "GET", body, status = 200) {
 
 try {
   await start();
+  const following = "/users/me/following";
+  await request(following, "GET", undefined, 401);
+  const other = (await request("/posts"))[0].author;
+  const target = following + "/" + other.id;
   const credentials = { username: "test_sqlite", password: "test123" };
   const account = await request("/auth/register", "POST", { ...credentials, displayName: "Test" }, 201);
   token = account.token;
+  await request(following + "/" + account.user.id, "PUT", undefined, 400);
+  await request(following + "/missing", "PUT", undefined, 404);
+  await request(target, "PUT", undefined, 204);
+  await request(target, "PUT", undefined, 204);
   const post = await request("/posts", "POST", { content: "Avant" }, 201);
   const path = "/posts/" + post.id;
   await request(path, "PATCH", { content: "Après" }, 204);
@@ -55,6 +63,8 @@ try {
 
   await start();
   assert.deepEqual(await request("/auth/me"), account.user);
+  assert.deepEqual(await request(following), [other]);
+  await request(target, "DELETE", undefined, 204);
   const saved = await request(path);
   assert.equal(saved.content, "Après");
   assert.equal(saved.likedByMe, true);
@@ -65,6 +75,7 @@ try {
   await stop();
 
   await start();
+  assert.deepEqual(await request(following), []);
   await request(path, "GET", undefined, 404);
   assert.equal((await request("/posts")).length, 15);
   console.log("Deux redémarrages validés, données conservées et suppression définitive.");

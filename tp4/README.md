@@ -24,8 +24,8 @@ Dans le dossier du serveur, lancer `DELAY_MS=400 npm run dev`. Dans le dossier d
 
 ## Données
 
-Le serveur crée `data/chirpy.sqlite` dans son propre dossier. Les tables users, posts, likes et favorites conservent les données entre deux lancements. La création des comptes et posts de démonstration ne se produit que si la table users est vide. Les suppressions restent effectives. Pour sauvegarder les données, arrêter le serveur et copier le fichier SQLite dans un emplacement privé. Le fichier est exclu de Git.
+Le serveur crée `data/chirpy.sqlite` dans son propre dossier. Les tables users, posts, likes, favorites et follows conservent les données entre deux lancements. La création des comptes et posts de démonstration ne se produit que si la table users est vide. Les suppressions restent effectives. Pour sauvegarder les données, arrêter le serveur et copier le fichier SQLite dans un emplacement privé. Le fichier est exclu de Git.
 
-Les sessions restent utilisables jusqu’à expiration si le secret JWT reste identique. Le bouton Suivre du TP3 utilise encore un état local React. Cette fonctionnalité ne possède pas de route côté serveur.
+Les sessions restent utilisables jusqu’à expiration si le secret JWT reste identique. La liste des abonnements est accessible avec `GET /users/me/following`. Les requêtes `PUT` et `DELETE` sur `/users/me/following/:id` ajoutent ou retirent une relation. Le serveur déduit le compte actif du token. La clé composée empêche les doublons. Au démarrage, SQLite ajoute la table follows aux bases existantes sans toucher aux données précédentes.
 
-Le test de persistance démarre trois fois le serveur compilé sur le port 39451 avec une base temporaire distincte. Il contrôle le compte, la session, la publication modifiée, les likes, les favoris, la suppression et l’absence de doublons.
+Le test de persistance démarre trois fois le serveur compilé sur le port 39451 avec une base temporaire distincte. Il contrôle le compte, la session, la publication modifiée, les likes, les favoris, le suivi et le désabonnement, la suppression et l’absence de doublons.

@@ -84,10 +84,10 @@ index 5f4b7ce..441d64a 100644
 -  console.log(`[seed] ${store.users.size} users, ${store.posts.size} posts chargés.`);
  }
 diff --git a/src/data/store.ts b/src/data/store.ts
-index cfe7a32..af0e63e 100644
+index cfe7a32..5523b4b 100644
 --- a/src/data/store.ts
 +++ b/src/data/store.ts
-@@ -1,17 +1,110 @@
+@@ -1,17 +1,131 @@
 +import { mkdirSync } from "node:fs";
 +import { DatabaseSync } from "node:sqlite";
  import type { Post, User } from "../types.js";
@@ -108,6 +108,12 @@ index cfe7a32..af0e63e 100644
 +    passwordHash TEXT NOT NULL, displayName TEXT NOT NULL,
 +    bio TEXT NOT NULL, createdAt TEXT NOT NULL
 +  );
++  CREATE TABLE IF NOT EXISTS follows (
++    followerId TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
++    followedId TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
++    PRIMARY KEY (followerId, followedId),
++    CHECK (followerId <> followedId)
++  );
 +  CREATE TABLE IF NOT EXISTS posts (
 +    id TEXT PRIMARY KEY, authorId TEXT NOT NULL REFERENCES users(id),
 +    content TEXT NOT NULL, createdAt TEXT NOT NULL
@@ -123,14 +129,14 @@ index cfe7a32..af0e63e 100644
 +    PRIMARY KEY (postId, userId)
 +  );
 +`);
-+
+
+-export function createStore(): Store {
 +const selectPosts = `
 +  SELECT posts.*,
 +    (SELECT json_group_array(userId) FROM likes WHERE postId = posts.id) AS likes,
 +    (SELECT json_group_array(userId) FROM favorites WHERE postId = posts.id) AS favorites
 +  FROM posts`;
-
--export function createStore(): Store {
++
 +function readPost(row: Record<string, unknown>): Post {
    return {
 -    users: new Map(),
@@ -170,6 +176,21 @@ index cfe7a32..af0e63e 100644
 +    db.prepare("INSERT INTO users VALUES (?, ?, ?, ?, ?, ?)").run(
 +      user.id, user.username, user.passwordHash, user.displayName, user.bio, user.createdAt,
 +    );
++  },
++
++  following(followerId: string) {
++    return db.prepare(`
++      SELECT users.* FROM users JOIN follows ON users.id = follows.followedId
++      WHERE follows.followerId = ? ORDER BY users.username
++    `).all(followerId) as unknown as User[];
++  },
++
++  follow(followerId: string, followedId: string) {
++    db.prepare("INSERT INTO follows VALUES (?, ?) ON CONFLICT DO NOTHING").run(followerId, followedId);
++  },
++
++  unfollow(followerId: string, followedId: string) {
++    db.prepare("DELETE FROM follows WHERE followerId = ? AND followedId = ?").run(followerId, followedId);
 +  },
 +
 +  listPosts() {
@@ -407,12 +428,48 @@ index 056931a..72cce5f 100644
 
  export default router;
 diff --git a/src/routes/users.ts b/src/routes/users.ts
-index 751dac0..44c8926 100644
+index 751dac0..08b93d6 100644
 --- a/src/routes/users.ts
 +++ b/src/routes/users.ts
-@@ -5,7 +5,7 @@ import { toPublicUser } from "../views.js";
+@@ -1,11 +1,43 @@
++import { optionalAuth, requireAuth } from "../middleware/auth.js";
+ import { Router } from "express";
+ import { store } from "../data/store.js";
+ import { toPublicUser } from "../views.js";
+
  const router = Router();
 
++router.use("/me/following", optionalAuth, requireAuth, (req, res, next) => {
++  if (!store.getUser(req.auth!.sub)) {
++    res.status(401).json({ error: "Session expirée" });
++    return;
++  }
++  next();
++});
++
++router.get("/me/following", (req, res) => {
++  res.json(store.following(req.auth!.sub).map(toPublicUser));
++});
++
++router.put("/me/following/:id", (req, res) => {
++  const follower = req.auth!.sub;
++  if (follower === req.params.id) {
++    res.status(400).json({ error: "Impossible de suivre son propre compte" });
++    return;
++  }
++  if (!store.getUser(req.params.id)) {
++    res.status(404).json({ error: "Utilisateur introuvable" });
++    return;
++  }
++  store.follow(follower, req.params.id);
++  res.sendStatus(204);
++});
++
++router.delete("/me/following/:id", (req, res) => {
++  store.unfollow(req.auth!.sub, req.params.id);
++  res.sendStatus(204);
++});
++
  router.get("/:id", (req, res) => {
 -  const user = store.users.get(req.params.id);
 +  const user = store.getUser(req.params.id);

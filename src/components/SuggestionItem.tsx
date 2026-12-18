@@ -6,7 +6,7 @@ import { Avatar } from "./Avatar";
 interface SuggestionItemProps {
   user: User;
   isFollowing: boolean;
-  onToggleFollow: (userId: string) => void;
+  onToggleFollow?: (userId: string) => void;
 }
 
 export function SuggestionItem({
@@ -31,7 +31,8 @@ export function SuggestionItem({
         type="button"
         className="btn btn--outline btn--sm"
         aria-pressed={isFollowing}
-        onClick={() => onToggleFollow(user.id)}
+        disabled={!onToggleFollow}
+        onClick={() => onToggleFollow?.(user.id)}
       >
         {isFollowing ? "Suivi" : "Suivre"}
       </button>

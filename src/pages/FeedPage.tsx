@@ -8,20 +8,15 @@ import { Suggestions } from "../components/Suggestions";
 import { NewPostForm } from "../components/NewPostForm";
 import { useCreatePost } from "../hooks/useCreatePost";
 import { useToggleLike } from "../hooks/useToggleLike";
+import { useFollowing } from "../hooks/useFollowing";
 import { usePosts } from "../hooks/usePosts";
 import "../App.css";
 
 export function FeedPage() {
   const { user: me } = useAuth();
-  const [followingIds, setFollowingIds] = useState<string[]>([]);
-
-  function toggleFollow(userId: string) {
-    setFollowingIds((prev) =>
-      prev.includes(userId)
-        ? prev.filter((id) => id !== userId)
-        : [...prev, userId]
-    );
-  }
+  const { following, change } = useFollowing();
+  const followed = following.data ?? [];
+  const followingIds = followed.map(user => user.id);
 
   const createPost = useCreatePost();
   const toggleLike = useToggleLike();
@@ -32,9 +27,10 @@ export function FeedPage() {
   const search = query.trim().toLowerCase();
   const feed = usePosts(sort, search);
   const visiblePosts = feed.data?.pages.flatMap(page => page.posts) ?? [];
-  const users = Array.from(
-    new Map(visiblePosts.map(({ author }) => [author.id, author] as const)).values()
-  );
+  // Un abonnement reste accessible même si le filtre masque les posts de son auteur.
+  const authors = visiblePosts.map(post => post.author);
+  const users = new Map([...authors, ...followed].map(user => [user.id, user]));
+  if (me) users.delete(me.id);
 
   if (!me) return null;
 
@@ -43,15 +39,27 @@ export function FeedPage() {
       header={<Header />}
       sidebar={
         <Suggestions
-          users={users}
+          users={[...users.values()]}
           followingIds={followingIds}
-          onToggleFollow={toggleFollow}
+          onToggleFollow={following.data && !change.isPending ? change.mutate : undefined}
         />
       }
     >
-      <p className="following-count" aria-live="polite">
-        Vous suivez {followingIds.length} compte{followingIds.length !== 1 ? "s" : ""}
-      </p>
+      {following.isPending && <p role="status">Chargement des abonnements…</p>}
+      {following.error && (
+        <p role="alert">
+          {following.error.message}{" "}
+          <button className="btn btn--outline btn--sm" onClick={() => following.refetch()}>
+            Réessayer
+          </button>
+        </p>
+      )}
+      {change.error && <p role="alert">{change.error.message}</p>}
+      {following.data && (
+        <p className="following-count" aria-live="polite">
+          Vous suivez {followingIds.length} compte{followingIds.length !== 1 ? "s" : ""}
+        </p>
+      )}
       <NewPostForm
         onCreate={(content, onSuccess) => createPost.mutate(content, { onSuccess })}
         pending={createPost.isPending}
